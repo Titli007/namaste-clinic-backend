@@ -26,6 +26,16 @@ class Settings:
     # "multi" auto-detects English / Hindi / mixed; use "en" or "hi" to force one
     stt_language: str = field(default_factory=lambda: os.getenv("STT_LANGUAGE", "multi"))
 
+    # LLM that writes the receptionist's replies (via LiveKit Inference)
+    llm_model: str = field(default_factory=lambda: os.getenv("LLM_MODEL", "openai/gpt-4.1-mini"))
+
+    # Text-to-speech: the receptionist's voice (via LiveKit Inference)
+    tts_model: str = field(default_factory=lambda: os.getenv("TTS_MODEL", "cartesia/sonic-3"))
+    # Empty = the model's default voice; set a voice ID from the provider to change it
+    tts_voice: str = field(default_factory=lambda: os.getenv("TTS_VOICE", ""))
+    # "hi" reads Devanagari Hindi, Hinglish, and English (Indian accent)
+    tts_language: str = field(default_factory=lambda: os.getenv("TTS_LANGUAGE", "hi"))
+
     @property
     def livekit_configured(self) -> bool:
         return bool(self.livekit_url and self.livekit_api_key and self.livekit_api_secret)
