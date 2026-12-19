@@ -27,7 +27,7 @@ class Settings:
     stt_language: str = field(default_factory=lambda: os.getenv("STT_LANGUAGE", "multi"))
 
     # LLM that writes the receptionist's replies (via LiveKit Inference)
-    llm_model: str = field(default_factory=lambda: os.getenv("LLM_MODEL", "openai/gpt-4.1-mini"))
+    llm_model: str = field(default_factory=lambda: os.getenv("LLM_MODEL", "openai/gpt-4.1"))
 
     # Text-to-speech: the receptionist's voice (via LiveKit Inference)
     tts_model: str = field(default_factory=lambda: os.getenv("TTS_MODEL", "cartesia/sonic-3"))

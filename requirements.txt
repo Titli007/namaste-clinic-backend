@@ -3,3 +3,4 @@ uvicorn[standard]
 livekit-api
 python-dotenv
 livekit-agents
+sqlmodel
