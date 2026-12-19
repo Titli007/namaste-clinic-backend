@@ -33,8 +33,9 @@ class Settings:
     tts_model: str = field(default_factory=lambda: os.getenv("TTS_MODEL", "cartesia/sonic-3"))
     # Empty = the model's default voice; set a voice ID from the provider to change it
     tts_voice: str = field(default_factory=lambda: os.getenv("TTS_VOICE", ""))
-    # "hi" reads Devanagari Hindi, Hinglish, and English (Indian accent)
-    tts_language: str = field(default_factory=lambda: os.getenv("TTS_LANGUAGE", "hi"))
+    # "auto": Hindi voice for replies with Devanagari, English voice otherwise.
+    # Or force one: "en" / "hi".
+    tts_language: str = field(default_factory=lambda: os.getenv("TTS_LANGUAGE", "auto"))
 
     @property
     def livekit_configured(self) -> bool:
