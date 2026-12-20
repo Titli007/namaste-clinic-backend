@@ -16,4 +16,7 @@ def create_vad() -> inference.VAD:
 
 
 def create_turn_detector() -> inference.TurnDetector:
-    return inference.TurnDetector()
+    # Cloud model only: the local fallback loads a ~450 MB model into the call
+    # process and slows the machine; without it, turns end on the silence timer
+    # if the cloud detector is ever unreachable.
+    return inference.TurnDetector(local_fallback=False)
